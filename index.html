@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="description" content="Jurnal trading pribadi untuk mencatat dan mengevaluasi transaksi.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Trading Journal Pro</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">PERSONAL TRADING JOURNAL</div><h1>Trading Journal <span>Pro</span></h1></div><button id="installBtn" class="install hidden">Pasang aplikasi</button></header>
+<main>
+<section class="stats">
+ <article class="stat"><small>Total P/L</small><strong id="totalPnl">Rp 0</strong><em>Akumulasi hasil tercatat</em></article>
+ <article class="stat"><small>Win rate</small><strong id="winRate">0%</strong><em id="winLoss">0 menang · 0 kalah</em></article>
+ <article class="stat"><small>Total transaksi</small><strong id="totalTrades">0</strong><em>Semua transaksi</em></article>
+</section>
+<nav class="tabs"><button class="tab active" data-tab="dashboard">Ringkasan</button><button class="tab" data-tab="add">Catat trade</button><button class="tab" data-tab="history">Riwayat</button></nav>
+<section id="dashboard" class="page active">
+ <div class="section-head"><div><div class="eyebrow">PERFORMA</div><h2>Ringkasan jurnal</h2></div><span class="pill">Lokal di perangkat</span></div>
+ <article class="panel"><div class="panel-head"><h3>Kurva hasil kumulatif</h3><span class="muted">Berdasarkan catatan</span></div><canvas id="chart" height="190"></canvas><p id="chartEmpty" class="empty">Tambahkan transaksi untuk melihat grafik.</p></article>
+ <div class="two"><article class="panel"><h3>Disiplin pencatatan</h3><p class="muted">Gunakan jurnal untuk meninjau keputusan, bukan sebagai sinyal transaksi.</p></article><article class="panel"><h3>Pengingat risiko</h3><p class="muted">Tentukan batas risiko sebelum transaksi. Hasil masa lalu tidak menjamin hasil berikutnya.</p></article></div>
+</section>
+<section id="add" class="page">
+ <div class="section-head"><div><div class="eyebrow">TRANSAKSI BARU</div><h2>Catat trade</h2></div></div>
+ <form id="tradeForm" class="panel form">
+  <label>Tanggal<input type="date" id="date" required></label>
+  <div class="two"><label>Instrumen / pair<input id="pair" placeholder="Contoh: XAUUSD" required maxlength="20"></label><label>Timeframe<select id="timeframe"><option>M1</option><option>M5</option><option>M15</option><option selected>H1</option><option>H4</option><option>D1</option><option>Lainnya</option></select></label></div>
+  <div class="two"><label>Arah<select id="direction"><option>Buy</option><option>Sell</option></select></label><label>Strategi<input id="strategy" placeholder="Contoh: MSS / pullback"></label></div>
+  <div class="two"><label>Harga entry<input id="entry" type="number" step="any" placeholder="Opsional"></label><label>Stop loss<input id="sl" type="number" step="any" placeholder="Opsional"></label></div>
+  <div class="two"><label>Take profit<input id="tp" type="number" step="any" placeholder="Opsional"></label><label>Ukuran posisi<input id="size" placeholder="Contoh: 0.01 lot"></label></div>
+  <label>Hasil bersih (Rp)<input id="pnl" type="number" step="any" required placeholder="Contoh: 25000"></label>
+  <label>Evaluasi / catatan<textarea id="notes" rows="3" placeholder="Alasan entry, apakah sesuai rencana, hal yang dipelajari..."></textarea></label>
+  <button class="primary" type="submit">Simpan transaksi</button>
+  <p class="hint">Catatan disimpan di browser/perangkat ini. Jangan masukkan kata sandi atau informasi akun broker.</p>
+ </form>
+</section>
+<section id="history" class="page">
+ <div class="section-head"><div><div class="eyebrow">ARSIP</div><h2>Riwayat transaksi</h2></div><button id="exportBtn" class="secondary">Ekspor CSV</button></div>
+ <div class="filters"><input id="search" placeholder="Cari pair atau strategi..."><select id="resultFilter"><option value="all">Semua hasil</option><option value="win">Profit</option><option value="loss">Rugi</option><option value="zero">Impas</option></select></div>
+ <div id="tradeList" class="trade-list"></div>
+ <p class="hint">Ekspor CSV dapat dibuka di spreadsheet. Data tetap berada di perangkat kecuali kamu mengekspornya sendiri.</p>
+</section>
+</main>
+<footer>Trading Journal Pro · Alat pencatatan dan evaluasi pribadi</footer>
+<script src="app.js"></script>
+</body></html>
