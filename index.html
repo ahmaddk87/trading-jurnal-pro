@@ -28,7 +28,12 @@
   <div class="two"><label>Arah<select id="direction"><option>Buy</option><option>Sell</option></select></label><label>Strategi<input id="strategy" placeholder="Contoh: MSS / pullback"></label></div>
   <div class="two"><label>Harga entry<input id="entry" type="number" step="any" placeholder="Opsional"></label><label>Stop loss<input id="sl" type="number" step="any" placeholder="Opsional"></label></div>
   <div class="two"><label>Take profit<input id="tp" type="number" step="any" placeholder="Opsional"></label><label>Ukuran posisi<input id="size" placeholder="Contoh: 0.01 lot"></label></div>
-  <label>Hasil bersih (Rp)<input id="pnl" type="number" step="any" required placeholder="Contoh: 25000"></label>
+  <label>Hasil transaksi</label>
+  <div class="two">
+   <label>Jenis hasil<select id="resultType"><option value="profit">Profit (+)</option><option value="loss">Loss (−)</option><option value="zero">Impas (0)</option></select></label>
+   <label>Nominal (Rp)<input id="pnl" type="number" min="0" step="any" required placeholder="Contoh: 50000"></label>
+  </div>
+  <p class="hint">Pilih Profit atau Loss. Masukkan nominal tanpa mengetik tanda plus/minus.</p>
   <label>Evaluasi / catatan<textarea id="notes" rows="3" placeholder="Alasan entry, apakah sesuai rencana, hal yang dipelajari..."></textarea></label>
   <button class="primary" type="submit">Simpan transaksi</button>
   <p class="hint">Catatan disimpan di browser/perangkat ini. Jangan masukkan kata sandi atau informasi akun broker.</p>

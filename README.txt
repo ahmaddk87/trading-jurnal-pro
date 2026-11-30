@@ -17,3 +17,6 @@ PENTING:
 - ZIP ini adalah paket sumber aplikasi; belum berupa tautan situs yang sudah online.
 - Data disimpan di browser/perangkat. Menghapus data browser atau mengganti perangkat dapat menghilangkan catatan. Ekspor CSV secara berkala sebagai cadangan.
 - Aplikasi ini hanya alat pencatatan/evaluasi, bukan pemberi sinyal atau rekomendasi investasi.
+
+FITUR HASIL TRANSAKSI:
+Pilih Profit (+), Loss (-), atau Impas (0), lalu isi nominal tanpa mengetik tanda plus/minus.
